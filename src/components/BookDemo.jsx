@@ -1,0 +1,107 @@
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { MessageCircle, Phone, Mail, Send, MapPin } from 'lucide-react';
+import { Reveal } from './Reveal.jsx';
+import { CONTACT, FINAL_CTA, IMG, LAB_TYPES } from '../data.js';
+
+const empty = { name: '', phone: '', lab: '', type: '', city: '', email: '', challenge: '' };
+
+export default function BookDemo() {
+  const [f, setF] = useState(empty);
+  const [err, setErr] = useState({});
+  const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
+
+  const submit = (e) => {
+    e.preventDefault();
+    const er = {};
+    if (!f.name.trim()) er.name = 'Name required';
+    if (!/^[+\d\s-]{10,15}$/.test(f.phone.trim())) er.phone = 'Enter a valid number';
+    if (!f.lab.trim()) er.lab = 'Lab / Hospital name required';
+    setErr(er);
+    if (Object.keys(er).length) return;
+
+    const msg =
+      `*New Demo Request – Laraspro Technology*\n\n` +
+      `Name: ${f.name}\nWhatsApp: ${f.phone}\nLab/Hospital: ${f.lab}\n` +
+      `Business type: ${f.type || '-'}\nCity: ${f.city || '-'}\nEmail: ${f.email || '-'}\n` +
+      `Challenge: ${f.challenge || '-'}`;
+    window.open(`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
+    setF(empty);
+  };
+
+  return (
+    <section className="cta-section" id="contact">
+      <div className="cta-photo" style={{ backgroundImage: `url(${IMG.cta})` }} />
+      <div className="cta-overlay" />
+      <div className="container demo-grid">
+        <Reveal className="demo-copy">
+          <span className="eyebrow light">Book Your Personalized Software Demo Today</span>
+          <h2>{FINAL_CTA.title}</h2>
+          <p className="cta-sub">{FINAL_CTA.sub}</p>
+          <p>{FINAL_CTA.text}</p>
+          <p className="cta-line">{FINAL_CTA.line}</p>
+          <div className="contact-list">
+            <a href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noreferrer" className="ci wa">
+              <span><MessageCircle size={20} /></span> WhatsApp: {CONTACT.whatsappDisplay}
+            </a>
+            <a href={`tel:${CONTACT.phone}`} className="ci"><span><Phone size={20} /></span> {CONTACT.phone}</a>
+            <a href={`mailto:${CONTACT.email}`} className="ci"><span><Mail size={20} /></span> {CONTACT.email}</a>
+            <span className="ci"><span><MapPin size={20} /></span> {CONTACT.address}</span>
+          </div>
+        </Reveal>
+
+        <motion.form
+          className="demo-form"
+          onSubmit={submit}
+          noValidate
+          initial={{ opacity: 0, x: 60 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <h3>Book a Free Demo</h3>
+          <p className="form-sub">Our solutions expert will reach out to understand your lab.</p>
+          <div className="row2">
+            <Field label="Full Name *" error={err.name}>
+              <input value={f.name} onChange={set('name')} placeholder="Your Name" />
+            </Field>
+            <Field label="WhatsApp Number *" error={err.phone}>
+              <input value={f.phone} onChange={set('phone')} placeholder="+91 XXXXX XXXXX" inputMode="tel" />
+            </Field>
+          </div>
+          <Field label="Lab / Hospital Name *" error={err.lab}>
+            <input value={f.lab} onChange={set('lab')} placeholder="Your Lab or Hospital Name" />
+          </Field>
+          <div className="row2">
+            <Field label="Business Type">
+              <select value={f.type} onChange={set('type')}>
+                <option value="">Select</option>
+                {LAB_TYPES.map((t) => <option key={t}>{t}</option>)}
+              </select>
+            </Field>
+            <Field label="City"><input value={f.city} onChange={set('city')} placeholder="Your City" /></Field>
+          </div>
+          <Field label="Email (Optional)">
+            <input type="email" value={f.email} onChange={set('email')} placeholder="yourmail@example.com" />
+          </Field>
+          <Field label="Tell us your challenges (Optional)">
+            <textarea rows="3" value={f.challenge} onChange={set('challenge')} placeholder="e.g. manual data entry, multi-branch reporting…" />
+          </Field>
+          <motion.button type="submit" className="btn btn-wa" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
+            <Send size={18} /> Book Demo on WhatsApp
+          </motion.button>
+        </motion.form>
+      </div>
+    </section>
+  );
+}
+
+function Field({ label, error, children }) {
+  return (
+    <label className={`field ${error ? 'has-err' : ''}`}>
+      <span>{label}</span>
+      {children}
+      {error && <em>{error}</em>}
+    </label>
+  );
+}
