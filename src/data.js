@@ -2,11 +2,11 @@
 
 // ⚠️ Phone / WhatsApp / email purani Laras site wale hain — client se confirm karke badlein
 export const CONTACT = {
-  whatsapp: '919837925111',
-  whatsappDisplay: '+91-9837925111',
-  phone: '+91-9084661200',
-  email: 'sales@laraspath.com',
-  address: 'Noida, Uttar Pradesh, India',
+  whatsapp: '919310925111',
+  whatsappDisplay: '+91-9310925111',
+  phone: '+91-9310925111',
+  email: 'info@laraspro.com',
+  address: '#204, G-9, Sector-63, Noida-201301',
 };
 
 // Unsplash images (client ke diye link se). Badalni ho to sirf photo ID badlein.
