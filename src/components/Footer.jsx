@@ -10,7 +10,10 @@ export default function Footer() {
           <Logo light />
           <p className="foot-tag">Technology That Understands Your Laboratory.</p>
           <p className="foot-about">Advanced LIMS | Smart Reporting | Customized Healthcare Technology</p>
-          <span className="venture">A New Venture by Saralpro Technology</span>
+          <div className="venture-card">
+            <span>A New Venture by</span>
+            <img src="/images/saralpro-logo.jpg" alt="Saralpro Technologies Pvt. Ltd." width="260" height="45" loading="lazy" />
+          </div>
         </div>
         <div>
           <h4>Solutions</h4>

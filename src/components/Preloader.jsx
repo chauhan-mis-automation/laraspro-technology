@@ -8,10 +8,14 @@ export default function Preloader() {
       exit={{ y: '-100%' }}
       transition={{ duration: 0.8, ease: [0.77, 0, 0.18, 1] }}
     >
-      <motion.svg width="64" height="70" viewBox="0 0 40 44" fill="none" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.5 }}>
-        <motion.path d="M20 2 37 12v20L20 42 3 32V12z" stroke="#c7d0ff" strokeWidth="2.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1 }} />
-        <motion.path d="M14 13v18h12" stroke="#fff" strokeWidth="3" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6, delay: 0.5 }} />
-      </motion.svg>
+      <motion.img
+        src="/images/logo-icon-white.png"
+        alt=""
+        width="72"
+        initial={{ scale: 0.5, opacity: 0, y: 10 }}
+        animate={{ scale: 1, opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      />
       <motion.p initial={{ opacity: 0, letterSpacing: '0.1em' }} animate={{ opacity: 1, letterSpacing: '0.4em' }} transition={{ duration: 1, delay: 0.3 }}>
         LARASPRO
       </motion.p>

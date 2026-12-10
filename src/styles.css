@@ -510,3 +510,24 @@ a.ci:hover { transform: translateX(6px); }
 /* Mobile par page side mein na khiske (marquee / rings bahar na nikle) */
 html, body { overflow-x: hidden; max-width: 100%; }
 main, footer { overflow-x: clip; }
+
+/* ===== Client changes (10 Dec) ===== */
+/* Naya LarasPro logo */
+.logo { gap: 11px; }
+.logo-icon { height: 44px; width: auto; }
+.logo-text { gap: 5px; }
+.logo-word { height: 22px; width: auto; }
+.logo-text small { font-size: .6rem; letter-spacing: .38em; color: #5e6570; font-weight: 600; margin-top: 0; padding-left: 2px; }
+.logo.light .logo-text small { color: #c7d0ff; }
+@media (max-width: 720px) { .logo-icon { height: 38px; } .logo-word { height: 19px; } .logo-text small { font-size: .54rem; } }
+
+/* Keyword patti: outline shabd hata ke sab solid aur saaf */
+.kw-track span, .kw-track span:nth-child(even) { color: #fff; -webkit-text-stroke: 0; text-shadow: 0 2px 10px rgba(29,32,72,.35); }
+.kw-track span:nth-child(even) { color: #e6eaff; }
+.kw-track i { color: #c7d0ff; }
+
+/* Footer: Saralpro logo */
+.venture-card { margin-top: 20px; display: inline-flex; flex-direction: column; gap: 8px; padding: 14px 18px; border-radius: 14px; background: #fff; box-shadow: 0 14px 30px -14px rgba(0,0,0,.5); max-width: 100%; }
+.venture-card span { font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--primary); padding: 0 !important; display: block !important; }
+.venture-card img { height: 44px; width: auto; max-width: 100%; object-fit: contain; }
+.hub-core img { width: 40px; height: auto; }

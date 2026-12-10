@@ -45,10 +45,7 @@ export default function IntegrationHub() {
           >
             <span className="core-pulse" />
             <span className="core-pulse p2" />
-            <svg width="34" height="38" viewBox="0 0 40 44" fill="none">
-              <path d="M20 2 37 12v20L20 42 3 32V12z" stroke="#fff" strokeWidth="3" />
-              <path d="M14 13v18h12" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" />
-            </svg>
+            <img src="/images/logo-icon-white.png" alt="" width="40" />
             <strong>Laraspro LIMS</strong>
           </motion.div>
         </div>

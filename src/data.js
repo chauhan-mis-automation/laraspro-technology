@@ -1,6 +1,6 @@
 // ✏️ Saara content yahin se edit karein
 
-// ⚠️ Phone / WhatsApp / email purani Laras site wale hain — client se confirm karke badlein
+// Client ki di hui contact details
 export const CONTACT = {
   whatsapp: '919310925111',
   whatsappDisplay: '+91-9310925111',
