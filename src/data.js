@@ -2,11 +2,16 @@
 
 // Client ki di hui contact details
 export const CONTACT = {
-  whatsapp: '919310925111',
+  whatsapp: '919310925111',            // Book Demo form + WhatsApp button isi number par jaate hain
   whatsappDisplay: '+91-9310925111',
-  phone: '+91-9310925111',
+  phones: [
+    { label: 'Mobile', display: '+91-9105150100', tel: '+919105150100' },
+    { label: 'Mobile', display: '+91-9105601005', tel: '+919105601005' },
+    { label: 'Landline (Noida Office)', display: '0120-4944840', tel: '+911204944840' },
+  ],
   email: 'info@laraspro.com',
-  address: '#204, G-9, Sector-63, Noida-201301',
+  addressLabel: 'Corporate Office',
+  address: 'Second Floor, G9, G-Block, Sector 63, Noida, Uttar Pradesh 201301',
 };
 
 // Unsplash images (client ke diye link se). Badalni ho to sirf photo ID badlein.
@@ -18,6 +23,7 @@ export const IMG = {
   devDark: '/images/dev-dark.jpg',          // client image
   team: u('1556761175-4b46a572b786', 1000),
   aboutLab: u('1630959305790-4c956ce6c0b6', 700),
+  vision: u('1630959305790-4c956ce6c0b6', 1000),   // Our Vision card ki photo
   support: u('1712159018726-4564d92f3ec2', 900),
   approach: u('1759884247387-a5d791ffb2bc', 1000),
   cta: u('1758685848543-5c8ba81bc822', 1800),
@@ -38,7 +44,7 @@ export const NAV_LINKS = [
 ];
 
 export const HERO = {
-  eyebrow: 'A New Venture by Saralpro Technology',
+  eyebrow: 'A New Venture by Saralpro Technologies Pvt Ltd',
   titleA: 'Transform Your Diagnostic Lab with ',
   titleB: 'Intelligent LIMS',
   titleC: ' Software',
@@ -53,7 +59,7 @@ export const HERO = {
 export const ABOUT = {
   title: 'Technology That Understands Your Laboratory',
   paras: [
-    'Laraspro Technology is a healthcare technology venture by Saralpro Technology, headquartered in Noida, India. We are on a mission to transform how diagnostic laboratories manage their daily operations through smart, scalable, and intelligent software solutions.',
+    'Laraspro Technology is a healthcare technology venture by Saralpro Technologies Pvt Ltd, headquartered in Noida, India. We are on a mission to transform how diagnostic laboratories manage their daily operations through smart, scalable, and intelligent software solutions.',
     'We believe that every diagnostic laboratory, irrespective of its size, location, or business volume, deserves access to advanced technology.',
     "Our approach is different. We don't believe in forcing laboratories to adjust their operations according to rigid software systems. Instead, we understand your existing workflows, study your business requirements, identify operational pain points, and develop customized solutions that fit your laboratory's unique needs.",
   ],

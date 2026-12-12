@@ -531,3 +531,37 @@ main, footer { overflow-x: clip; }
 .venture-card span { font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--primary); padding: 0 !important; display: block !important; }
 .venture-card img { height: 44px; width: auto; max-width: 100%; object-fit: contain; }
 .hub-core img { width: 40px; height: auto; }
+
+/* ===== Client sheet changes ===== */
+/* Point 6: "A New Venture by" chhota */
+.venture-card span { font-size: .6rem; letter-spacing: .14em; }
+
+/* Point 3: Our Vision card ke neeche photo */
+.vm-card:first-child { display: flex; flex-direction: column; }
+.vm-photo { margin-top: 24px; flex: 1; min-height: 200px; border-radius: 18px; overflow: hidden; background: var(--grad); }
+.vm-photo img { width: 100%; height: 100%; object-fit: cover; display: block; color: transparent; }
+
+/* Point 4/5: contact list */
+.ci-txt { font-style: normal; display: flex; flex-direction: column; line-height: 1.3; }
+.ci-txt small { font-family: var(--body); font-weight: 500; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: #b9c5ff; }
+.ci-addr { align-items: flex-start; max-width: 420px; }
+.ci-addr .ci-txt { font-weight: 500; font-size: .95rem; padding-top: 2px; }
+.footer .foot-addr { align-items: flex-start; line-height: 1.5; }
+.footer .foot-addr svg { flex-shrink: 0; margin-top: 4px; }
+.footer .foot-addr > span { display: inline !important; padding: 0 !important; }
+.footer .foot-addr b { color: #c7d0ff; font-weight: 600; }
+
+/* Vision photo sirf bachi hui jagah bhare — dono cards ki height barabar */
+.vm-grid { align-items: stretch; }
+.vm-card:first-child { display: flex; flex-direction: column; }
+.vm-photo { position: relative; flex: 1 1 0; min-height: 110px; }
+.vm-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+@media (max-width: 1024px) { .vm-photo { flex: none; height: 240px; } }
+
+/* Vision photo: chehra dikhe + tier chips photo ke upar */
+.vm-photo { min-height: 170px; margin-top: 22px; }
+.vm-photo img { object-position: center 15%; }
+.vm-photo-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(29,32,72,0) 45%, rgba(29,32,72,.75) 100%); pointer-events: none; }
+.tiers.tiers-overlay { position: absolute; left: 14px; right: 14px; bottom: 14px; margin: 0; gap: 6px; z-index: 1; }
+.tiers.tiers-overlay span { background: rgba(255,255,255,.92); color: var(--deep); backdrop-filter: blur(6px); font-size: .78rem; padding: 5px 12px; box-shadow: 0 6px 16px -8px rgba(0,0,0,.4); }
+@media (max-width: 1024px) { .vm-photo { height: 260px; } }

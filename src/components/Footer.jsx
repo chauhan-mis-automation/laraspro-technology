@@ -25,9 +25,11 @@ export default function Footer() {
         </div>
         <div>
           <h4>Get in Touch</h4>
-          <a href={`tel:${CONTACT.phone}`}><Phone size={15} /> {CONTACT.phone}</a>
+          {CONTACT.phones.map((ph) => (
+            <a key={ph.tel} href={`tel:${ph.tel}`}><Phone size={15} /> {ph.display}</a>
+          ))}
           <a href={`mailto:${CONTACT.email}`}><Mail size={15} /> {CONTACT.email}</a>
-          <span><MapPin size={15} /> {CONTACT.address}</span>
+          <span className="foot-addr"><MapPin size={15} /> <span><b>{CONTACT.addressLabel}:</b> {CONTACT.address}</span></span>
         </div>
       </div>
       <div className="container foot-bottom">

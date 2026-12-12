@@ -44,9 +44,17 @@ export default function BookDemo() {
             <a href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noreferrer" className="ci wa">
               <span><MessageCircle size={20} /></span> WhatsApp: {CONTACT.whatsappDisplay}
             </a>
-            <a href={`tel:${CONTACT.phone}`} className="ci"><span><Phone size={20} /></span> {CONTACT.phone}</a>
+            {CONTACT.phones.map((ph) => (
+              <a key={ph.tel} href={`tel:${ph.tel}`} className="ci">
+                <span><Phone size={20} /></span>
+                <em className="ci-txt"><small>{ph.label}</small>{ph.display}</em>
+              </a>
+            ))}
             <a href={`mailto:${CONTACT.email}`} className="ci"><span><Mail size={20} /></span> {CONTACT.email}</a>
-            <span className="ci"><span><MapPin size={20} /></span> {CONTACT.address}</span>
+            <span className="ci ci-addr">
+              <span><MapPin size={20} /></span>
+              <em className="ci-txt"><small>{CONTACT.addressLabel}</small>{CONTACT.address}</em>
+            </span>
           </div>
         </Reveal>
 

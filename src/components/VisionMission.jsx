@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Eye, Rocket, Check } from 'lucide-react';
 import { SectionHead } from './Reveal.jsx';
-import { VISION } from '../data.js';
+import { VISION, IMG } from '../data.js';
 
 export default function VisionMission() {
   return (
@@ -21,11 +21,21 @@ export default function VisionMission() {
             <h3>Our Vision</h3>
             <p className="vm-lead">{VISION.vision.lead}</p>
             <p>{VISION.vision.text}</p>
-            <div className="tiers">
-              {['Metro', 'Tier 1', 'Tier 2', 'Tier 3', 'Small towns'].map((t, i) => (
-                <motion.span key={t} initial={{ opacity: 0, scale: 0.6 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.4 + i * 0.1 }}>{t}</motion.span>
-              ))}
-            </div>
+            <motion.div
+              className="vm-photo"
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+            >
+              <img src={IMG.vision} alt="Diagnostic laboratory professional at work" loading="lazy" />
+              <span className="vm-photo-shade" />
+              <div className="tiers tiers-overlay">
+                {['Metro', 'Tier 1', 'Tier 2', 'Tier 3', 'Small towns'].map((t, i) => (
+                  <motion.span key={t} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.5 + i * 0.08 }}>{t}</motion.span>
+                ))}
+              </div>
+            </motion.div>
           </motion.div>
           <motion.div
             className="vm-card"

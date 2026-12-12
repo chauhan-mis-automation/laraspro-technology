@@ -8,7 +8,7 @@ export default function About() {
     <section className="section" id="about">
       <div className="container about-grid">
         <div className="about-media">
-          <ImgReveal className="img-frame main" src={IMG.aboutMain} alt="Laraspro team in a solutions workshop" from="left" />
+          <ImgReveal className="img-frame main" src={IMG.aboutMain} alt="Laraspro conference room with laptops and analytics dashboard" from="left" />
           <ImgReveal className="img-frame small" src={IMG.code} alt="Software development on a laptop" from="bottom" delay={0.35} />
           <motion.div className="float-dots" animate={{ rotate: 360 }} transition={{ duration: 30, repeat: Infinity, ease: 'linear' }} />
           <motion.div
