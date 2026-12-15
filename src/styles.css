@@ -565,3 +565,194 @@ main, footer { overflow-x: clip; }
 .tiers.tiers-overlay { position: absolute; left: 14px; right: 14px; bottom: 14px; margin: 0; gap: 6px; z-index: 1; }
 .tiers.tiers-overlay span { background: rgba(255,255,255,.92); color: var(--deep); backdrop-filter: blur(6px); font-size: .78rem; padding: 5px 12px; box-shadow: 0 6px 16px -8px rgba(0,0,0,.4); }
 @media (max-width: 1024px) { .vm-photo { height: 260px; } }
+
+/* ===================== Client doc changes (15 Dec) ===================== */
+
+/* Point 3: LarasPro-LIMS highlight */
+.flow-brand { color: var(--primary); background: linear-gradient(120deg, rgba(110,140,251,.18), rgba(110,140,251,.05)); padding: 1px 8px; border-radius: 6px; white-space: nowrap; }
+
+/* Points 4+5: flow steps — icons + chalti data line */
+.flow { padding: 46px 40px 50px; }
+.flow-track { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.flow-line { display: none !important; }
+.flow-rail { position: absolute; top: 37px; left: calc(100% / 12); right: calc(100% / 12); height: 3px; border-radius: 3px; background: repeating-linear-gradient(90deg, rgba(80,88,156,.35) 0 6px, transparent 6px 12px); z-index: 0; }
+.rail-dot { position: absolute; top: 50%; left: 0; width: 34px; height: 6px; margin-top: -3px; border-radius: 6px; background: linear-gradient(90deg, transparent, #6e8cfb 60%, #fff); box-shadow: 0 0 12px 2px rgba(110,140,251,.8); animation: railX 4.8s linear infinite; }
+.rail-dot.d2 { animation-delay: -1.6s; }
+.rail-dot.d3 { animation-delay: -3.2s; }
+@keyframes railX { from { left: -34px; opacity: 0; } 6% { opacity: 1; } 94% { opacity: 1; } to { left: 100%; opacity: 0; } }
+.flow-step { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.flow-ic { position: relative; width: 76px; height: 76px; border-radius: 22px; display: grid; place-items: center; background: #fff; color: var(--primary); box-shadow: 0 0 0 6px rgba(110,140,251,.16), 0 14px 30px -14px rgba(60,70,123,.55); animation: stepGlow 4.8s ease-in-out infinite; animation-delay: calc(var(--i) * 0.8s); transition: transform .3s; }
+.flow-step:hover .flow-ic { transform: translateY(-6px) rotate(-4deg); }
+@keyframes stepGlow {
+  0%, 22%, 100% { background: #fff; color: var(--primary); box-shadow: 0 0 0 6px rgba(110,140,251,.16), 0 14px 30px -14px rgba(60,70,123,.55); }
+  8% { background: linear-gradient(135deg, #3c467b, #6e8cfb); color: #fff; box-shadow: 0 0 0 8px rgba(110,140,251,.28), 0 0 30px 4px rgba(110,140,251,.55); }
+}
+.flow-badge { position: absolute; top: -8px; right: -10px; font-style: normal; font-family: var(--head); font-size: .68rem; font-weight: 800; color: #fff; background: var(--deep); padding: 3px 7px; border-radius: 10px; box-shadow: 0 4px 10px -4px rgba(0,0,0,.4); }
+.flow-label { font-family: var(--head); font-weight: 700; font-size: .92rem; color: var(--ink); line-height: 1.3; }
+@media (max-width: 1024px) {
+  .flow-track { grid-template-columns: repeat(3, 1fr); row-gap: 30px; }
+  .flow-rail { display: none; }
+}
+@media (max-width: 720px) {
+  .flow { padding: 30px 18px 34px; }
+  .flow-track { grid-template-columns: 1fr; row-gap: 16px; padding-left: 4px; }
+  .flow-rail { display: block; top: 30px; bottom: 30px; left: 34px; right: auto; width: 3px; height: auto; background: repeating-linear-gradient(180deg, rgba(80,88,156,.35) 0 6px, transparent 6px 12px); }
+  .rail-dot { left: 50% !important; top: 0; width: 6px; height: 34px; margin: 0 0 0 -3px; background: linear-gradient(180deg, transparent, #6e8cfb 60%, #fff); animation-name: railY; }
+  @keyframes railY { from { top: -34px; opacity: 0; } 6% { opacity: 1; } 94% { opacity: 1; } to { top: 100%; opacity: 0; } }
+  .flow-step { flex-direction: row; text-align: left; gap: 18px; }
+  .flow-ic { width: 62px; height: 62px; border-radius: 18px; flex-shrink: 0; }
+  .flow-label { font-size: 1rem; }
+}
+
+/* Point 7: Integration — naya Crelio jaisa flow design */
+.hub { padding: 120px 0 110px; }
+.hub-stage { display: none !important; }
+.flow2 { position: relative; margin-top: 10px; }
+.flow2-stage { position: relative; width: 100%; max-width: 1100px; margin: 0 auto; aspect-ratio: 1100 / 560; }
+.flow2-stage::before { content: ''; position: absolute; inset: -20px; background-image: radial-gradient(rgba(199,208,255,.14) 1px, transparent 1px); background-size: 22px 22px; mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%); pointer-events: none; }
+.flow2-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.flow2-line { fill: none; stroke-width: 1.6; }
+.flow2-dot { fill: #c7d0ff; }
+.flow2-dot.out { fill: #8fa6ff; }
+.flow2-chip { position: absolute; width: calc(250 / 1100 * 100%); transform: translateY(-50%); display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px; background: rgba(36,40,92,.72); border: 1px solid rgba(199,208,255,.22); backdrop-filter: blur(8px); color: #fff; font-family: var(--head); font-weight: 600; font-size: .9rem; box-shadow: 0 10px 30px -14px rgba(0,0,0,.6); transition: border-color .3s, background .3s, transform .3s; }
+.flow2-chip.left { left: 0; }
+.flow2-chip.right { right: 0; }
+.flow2-chip:hover { border-color: rgba(199,208,255,.6); background: rgba(80,88,156,.75); }
+.flow2-chip-ic { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0; background: var(--grad); color: #fff; box-shadow: 0 0 14px rgba(110,140,251,.5); }
+.flow2-core { position: absolute; left: 50%; top: 50%; width: calc(210 / 1100 * 100%); aspect-ratio: 1 / .82; transform: translate(-50%, -50%); border-radius: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: var(--grad); color: #fff; box-shadow: 0 0 0 1px rgba(255,255,255,.18) inset, 0 0 60px rgba(110,140,251,.65), 0 30px 60px -20px rgba(0,0,0,.6); z-index: 2; }
+.flow2-core strong { font-family: var(--head); font-size: 1.1rem; letter-spacing: .01em; }
+.flow2-core img { width: 44px; height: auto; }
+.core-ring { position: absolute; inset: -14px; border-radius: 34px; border: 1.5px solid rgba(199,208,255,.45); animation: coreRing 2.8s ease-out infinite; }
+.core-ring.r2 { animation-delay: 1.4s; }
+@keyframes coreRing { from { transform: scale(.92); opacity: .9; } to { transform: scale(1.25); opacity: 0; } }
+@media (max-width: 1100px) { .flow2-chip { font-size: .8rem; padding: 8px 10px; gap: 8px; } .flow2-chip-ic { width: 28px; height: 28px; } }
+@media (max-width: 860px) {
+  .flow2-stage { aspect-ratio: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 190px; }
+  .flow2-stage::before { inset: 0; }
+  .flow2-svg { display: none; }
+  .flow2-chip { position: relative; width: auto; transform: none !important; top: auto !important; left: auto; right: auto; font-size: .8rem; }
+  .flow2-core { top: 0; transform: translateX(-50%); width: 180px; height: 150px; aspect-ratio: auto; }
+  .flow2-stage::after { content: ''; position: absolute; left: 50%; top: 150px; width: 2px; height: 34px; margin-left: -1px; background: linear-gradient(#8fa6ff, transparent); animation: drip 1.6s ease-in-out infinite; }
+  @keyframes drip { 0% { transform: scaleY(0); transform-origin: top; } 60% { transform: scaleY(1); transform-origin: top; } 100% { opacity: 0; } }
+}
+
+/* Point 9: Contact — cards + Google Map */
+.contact-list { display: none !important; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+.cc { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 18px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(10px); color: #fff; transition: transform .3s, background .3s, border-color .3s; min-width: 0; }
+a.cc:hover, .cc-wide:hover { background: rgba(255,255,255,.13); border-color: rgba(255,255,255,.3); }
+a.cc:hover { transform: translateY(-4px); }
+.cc-wide { grid-column: span 2; }
+.cc-ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0; background: rgba(255,255,255,.14); color: #fff; }
+.cc-wa .cc-ic { background: #25d366; box-shadow: 0 8px 20px -8px rgba(37,211,102,.8); }
+.cc-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.cc-body small { font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #b9c5ff; }
+.cc-body b { font-family: var(--head); font-weight: 700; font-size: 1rem; overflow-wrap: anywhere; }
+.cc-phones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.cc-pill { display: inline-flex; flex-direction: column; padding: 8px 14px; border-radius: 12px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); font-family: var(--head); font-weight: 700; font-size: .95rem; color: #fff; line-height: 1.25; transition: background .25s, transform .25s; }
+.cc-pill:hover { background: #fff; color: var(--deep); transform: translateY(-2px); }
+.cc-pill i { font-style: normal; font-family: var(--body); font-weight: 500; font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
+.cc-office { flex-direction: column; align-items: stretch; gap: 14px; }
+.cc-office-top { display: flex; align-items: center; gap: 14px; }
+.cc-addr { font-size: .95rem !important; font-weight: 600 !important; line-height: 1.45; }
+.cc-map { position: relative; height: 190px; border-radius: 14px; overflow: hidden; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); }
+.cc-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: saturate(.9); }
+.cc-maplink { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 10px; background: #fff; color: var(--deep); font-family: var(--head); font-weight: 700; font-size: .88rem; transition: transform .25s, box-shadow .25s; }
+.cc-maplink:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -10px rgba(0,0,0,.5); }
+@media (max-width: 720px) { .contact-grid { grid-template-columns: 1fr; } .cc-wide { grid-column: auto; } .cc-map { height: 200px; } }
+
+/* Point 11: Saralpro — bada, chamakta band */
+.venture-card { display: none !important; }
+.saral-band { position: relative; margin-top: 50px; padding: 2px; border-radius: 24px; background: conic-gradient(from var(--ang, 0deg), #3c467b, #6e8cfb, #c7d0ff, #f5a623, #6e8cfb, #3c467b); animation: spinBorder 6s linear infinite; box-shadow: 0 0 50px -10px rgba(110,140,251,.55); }
+@property --ang { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+@keyframes spinBorder { to { --ang: 360deg; } }
+.saral-inner { display: flex; align-items: center; justify-content: center; gap: 34px; flex-wrap: wrap; padding: 26px 34px; border-radius: 22px; background: #fff; }
+.saral-label { font-family: var(--head); font-weight: 800; font-size: .95rem; letter-spacing: .22em; text-transform: uppercase; color: var(--primary); }
+.saral-inner img { height: 72px; width: auto; max-width: 100%; object-fit: contain; }
+@media (max-width: 720px) { .saral-inner { flex-direction: column; gap: 12px; padding: 22px 18px; } .saral-label { font-size: .8rem; } .saral-inner img { height: 52px; } }
+.foot-bottom { margin-top: 40px; }
+
+/* position wrappers (animation transform se takraav na ho) */
+.flow2-chip-pos { position: absolute; width: calc(250 / 1100 * 100%); transform: translateY(-50%); z-index: 1; }
+.flow2-chip-pos.left { left: 0; }
+.flow2-chip-pos.right { right: 0; }
+.flow2-chip { position: relative; width: 100%; transform: none; left: auto; right: auto; }
+.flow2-core-pos { position: absolute; left: 50%; top: 50%; width: calc(210 / 1100 * 100%); transform: translate(-50%, -50%); z-index: 2; }
+.flow2-core { position: relative; left: auto; top: auto; width: 100%; transform: none; }
+@media (max-width: 860px) {
+  .flow2-chip-pos { position: relative; width: auto; transform: none; top: auto !important; left: auto; right: auto; }
+  .flow2-core-pos { top: 0; transform: translateX(-50%); width: 180px; }
+  .flow2-core { height: 150px; width: 100%; }
+}
+
+/* ===== Point 1: Hero moving banner (Vetveda jaisa) ===== */
+.hero-photo-wrap { position: absolute; inset: -60px 0 0; }
+.hero-slides, .hero-slide { position: absolute; inset: 0; overflow: hidden; }
+.hero-slide-img { position: absolute; inset: -4%; background-size: cover; background-position: center; will-change: transform; }
+/* photo dikhe, text bhi saaf padha jaaye */
+.hero-overlay { background: linear-gradient(100deg, rgba(20,22,58,.92) 0%, rgba(40,46,100,.82) 38%, rgba(60,70,123,.5) 68%, rgba(80,88,156,.32) 100%); }
+.hero-wave { opacity: .55; }
+@media (max-width: 1024px) { .hero-overlay { background: linear-gradient(180deg, rgba(20,22,58,.88) 0%, rgba(40,46,100,.78) 60%, rgba(60,70,123,.6) 100%); } }
+
+/* ===== Saralpro card: compact + professional animation ===== */
+.saral-band { width: fit-content; max-width: 100%; margin: 46px auto 0; padding: 1.5px; border-radius: 16px; background: conic-gradient(from var(--ang, 0deg), rgba(110,140,251,.15), rgba(110,140,251,.9), rgba(199,208,255,.15), rgba(245,166,35,.7), rgba(110,140,251,.15)); animation: spinBorder 8s linear infinite; box-shadow: 0 14px 34px -16px rgba(110,140,251,.55); transition: transform .35s ease, box-shadow .35s ease; }
+.saral-band:hover { transform: translateY(-4px); box-shadow: 0 22px 44px -18px rgba(110,140,251,.75); }
+.saral-inner { position: relative; overflow: hidden; gap: 22px; padding: 14px 28px; border-radius: 14.5px; flex-wrap: nowrap; }
+.saral-label { font-size: .68rem; letter-spacing: .2em; white-space: nowrap; }
+.saral-divider { width: 1px; height: 34px; background: linear-gradient(180deg, transparent, rgba(80,88,156,.45), transparent); }
+.saral-inner img { height: 46px; }
+.saral-sheen { position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(105deg, transparent, rgba(110,140,251,.16), transparent); transform: skewX(-18deg); animation: saralSheen 4.5s ease-in-out infinite; pointer-events: none; }
+@keyframes saralSheen { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+@media (max-width: 720px) {
+  .saral-band { width: 100%; }
+  .saral-inner { flex-direction: column; gap: 8px; padding: 16px 18px; }
+  .saral-divider { width: 60px; height: 1px; background: linear-gradient(90deg, transparent, rgba(80,88,156,.45), transparent); }
+  .saral-inner img { height: 40px; }
+}
+
+/* ===== Hero: photos zyada saaf, text phir bhi readable ===== */
+.hero-overlay { background:
+  linear-gradient(100deg, rgba(20,22,58,.84) 0%, rgba(36,42,96,.66) 36%, rgba(60,70,123,.28) 66%, rgba(80,88,156,.1) 100%),
+  linear-gradient(180deg, rgba(20,22,58,.25) 0%, transparent 30%, transparent 75%, rgba(20,22,58,.45) 100%); }
+.hero-grid { opacity: .5; }
+.hero-wave { opacity: .4; }
+.hero-orb { opacity: .45; }
+.hero h1, .hero-sub, .hero-text { text-shadow: 0 2px 18px rgba(10,12,40,.45); }
+@media (max-width: 1024px) { .hero-overlay { background: linear-gradient(180deg, rgba(20,22,58,.72) 0%, rgba(36,42,96,.55) 60%, rgba(60,70,123,.4) 100%); } }
+
+/* ===== Contact section: balanced layout ===== */
+.demo-grid { align-items: start; }
+.demo-copy { padding-top: 10px; }
+.demo-form { position: relative; }
+.contact-grid { margin-top: 30px; }
+.cc { padding: 18px; }
+.cc-call { flex-direction: column; align-items: stretch; gap: 14px; }
+.cc-call-head { display: flex; align-items: center; gap: 14px; }
+.cc-head-title { font-size: .78rem !important; font-weight: 800 !important; letter-spacing: .18em; text-transform: uppercase; color: #b9c5ff; }
+.cc-call .cc-phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0; }
+.cc-call .cc-pill { padding: 10px 12px; font-size: .92rem; white-space: nowrap; }
+.cc-call .cc-pill i { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Office + map: poori chaudai, alag row */
+.office-row { position: relative; z-index: 1; margin-top: 34px; display: grid; grid-template-columns: .85fr 1.4fr; gap: 0; border-radius: 26px; overflow: hidden; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(12px); box-shadow: 0 30px 60px -30px rgba(0,0,0,.55); }
+.office-info { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; padding: 34px 36px; color: #fff; }
+.office-info h3 { color: #fff; font-size: 1.5rem; }
+.office-info p { color: #dfe4ff; font-size: 1.02rem; line-height: 1.6; max-width: 360px; }
+.office-info .cc-maplink { margin-top: 6px; }
+.office-map { position: relative; min-height: 280px; background: rgba(255,255,255,.06); }
+.office-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@media (max-width: 1024px) {
+  .office-row { grid-template-columns: 1fr; }
+  .office-map { min-height: 260px; }
+}
+@media (max-width: 720px) {
+  .cc-call .cc-phones { grid-template-columns: 1fr; }
+  .office-info { padding: 24px 20px; }
+  .office-map { min-height: 230px; }
+}
+/* dono column ka upar aur neeche ka kinaara barabar */
+@media (min-width: 1025px) {
+  .demo-grid { align-items: stretch; }
+  .demo-copy { display: flex; flex-direction: column; }
+  .demo-copy .contact-grid { margin-top: auto; padding-top: 28px; }
+}

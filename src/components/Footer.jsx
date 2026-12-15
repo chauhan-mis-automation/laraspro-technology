@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin } from 'lucide-react';
 import Logo from './Logo.jsx';
 import { CONTACT, NAV_LINKS, SOLUTIONS } from '../data.js';
@@ -10,10 +11,6 @@ export default function Footer() {
           <Logo light />
           <p className="foot-tag">Technology That Understands Your Laboratory.</p>
           <p className="foot-about">Advanced LIMS | Smart Reporting | Customized Healthcare Technology</p>
-          <div className="venture-card">
-            <span>A New Venture by</span>
-            <img src="/images/saralpro-logo.jpg" alt="Saralpro Technologies Pvt. Ltd." width="260" height="45" loading="lazy" />
-          </div>
         </div>
         <div>
           <h4>Solutions</h4>
@@ -32,8 +29,24 @@ export default function Footer() {
           <span className="foot-addr"><MapPin size={15} /> <span><b>{CONTACT.addressLabel}:</b> {CONTACT.address}</span></span>
         </div>
       </div>
+      <div className="container">
+        <motion.div
+          className="saral-band"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="saral-inner">
+            <span className="saral-label">A New Venture by</span>
+            <span className="saral-divider" />
+            <img src="/images/saralpro-logo.jpg" alt="Saralpro Technologies Pvt. Ltd." width="300" height="51" loading="lazy" />
+            <span className="saral-sheen" />
+          </div>
+        </motion.div>
+      </div>
       <div className="container foot-bottom">
-        © {new Date().getFullYear()} Laraspro Technology | Noida, Uttar Pradesh, India. All rights reserved.
+        © {new Date().getFullYear()} LarasPro | A Unit of Saralpro Technologies Pvt Ltd. All rights reserved.
       </div>
     </footer>
   );

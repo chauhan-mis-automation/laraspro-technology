@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { MapPin } from 'lucide-react';
 import { Reveal, ImgReveal, SplitWords } from './Reveal.jsx';
 import { ABOUT, IMG } from '../data.js';
+import Icon from './Icon.jsx';
 
 export default function About() {
   return (
@@ -32,22 +33,35 @@ export default function About() {
 
       <div className="container">
         <Reveal className="flow">
-          <p className="flow-intro">{ABOUT.flowIntro}</p>
+          <p className="flow-intro">
+            {ABOUT.flowIntro.split(ABOUT.flowBrand)[0]}
+            <b className="flow-brand">{ABOUT.flowBrand}</b>
+            {ABOUT.flowIntro.split(ABOUT.flowBrand)[1]}
+          </p>
           <div className="flow-track">
+            {/* chalti hui line + data dots (Crelio jaisa) */}
+            <div className="flow-rail" aria-hidden="true">
+              <span className="rail-dot d1" />
+              <span className="rail-dot d2" />
+              <span className="rail-dot d3" />
+            </div>
             {ABOUT.flow.map((f, i) => (
               <motion.div
-                key={f}
+                key={f.label}
                 className="flow-step"
-                initial={{ opacity: 0, y: 20 }}
+                style={{ '--i': i }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: 0.2 + i * 0.12 }}
+                transition={{ delay: 0.15 + i * 0.12, duration: 0.6 }}
               >
-                <span className="flow-num">{String(i + 1).padStart(2, '0')}</span>
-                <span>{f}</span>
+                <span className="flow-ic">
+                  <Icon name={f.icon} size={26} />
+                  <i className="flow-badge">{String(i + 1).padStart(2, '0')}</i>
+                </span>
+                <span className="flow-label">{f.label}</span>
               </motion.div>
             ))}
-            <span className="flow-line" />
           </div>
         </Reveal>
       </div>

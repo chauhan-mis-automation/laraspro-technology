@@ -2,6 +2,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, Headset, CheckCircle2, FileText, Sparkles } from 'lucide-react';
 import { HERO, IMG } from '../data.js';
 import WaveCanvas from './WaveCanvas.jsx';
+import HeroSlides from './HeroSlides.jsx';
 import { SplitWords } from './Reveal.jsx';
 
 const fade = (d) => ({
@@ -51,7 +52,9 @@ export default function Hero() {
 
   return (
     <section className="hero" id="home">
-      <motion.div className="hero-photo" style={{ y: bgY, backgroundImage: `url(${IMG.hero})` }} />
+      <motion.div className="hero-photo-wrap" style={{ y: bgY }}>
+        <HeroSlides images={IMG.heroSlides} />
+      </motion.div>
       <div className="hero-overlay" />
       <div className="hero-grid" />
       <WaveCanvas className="hero-wave" />

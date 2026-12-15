@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { MessageCircle, Phone, Mail, Send, MapPin } from 'lucide-react';
+import { MessageCircle, Phone, Mail, Send, MapPin, Navigation } from 'lucide-react';
 import { Reveal } from './Reveal.jsx';
 import { CONTACT, FINAL_CTA, IMG, LAB_TYPES } from '../data.js';
 
@@ -40,21 +40,28 @@ export default function BookDemo() {
           <p className="cta-sub">{FINAL_CTA.sub}</p>
           <p>{FINAL_CTA.text}</p>
           <p className="cta-line">{FINAL_CTA.line}</p>
-          <div className="contact-list">
-            <a href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noreferrer" className="ci wa">
-              <span><MessageCircle size={20} /></span> WhatsApp: {CONTACT.whatsappDisplay}
+          <div className="contact-grid">
+            <a href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noreferrer" className="cc cc-wa">
+              <span className="cc-ic"><MessageCircle size={22} /></span>
+              <span className="cc-body"><small>WhatsApp</small><b>{CONTACT.whatsappDisplay}</b></span>
             </a>
-            {CONTACT.phones.map((ph) => (
-              <a key={ph.tel} href={`tel:${ph.tel}`} className="ci">
-                <span><Phone size={20} /></span>
-                <em className="ci-txt"><small>{ph.label}</small>{ph.display}</em>
-              </a>
-            ))}
-            <a href={`mailto:${CONTACT.email}`} className="ci"><span><Mail size={20} /></span> {CONTACT.email}</a>
-            <span className="ci ci-addr">
-              <span><MapPin size={20} /></span>
-              <em className="ci-txt"><small>{CONTACT.addressLabel}</small>{CONTACT.address}</em>
-            </span>
+            <a href={`mailto:${CONTACT.email}`} className="cc">
+              <span className="cc-ic"><Mail size={22} /></span>
+              <span className="cc-body"><small>Email</small><b>{CONTACT.email}</b></span>
+            </a>
+            <div className="cc cc-wide cc-call">
+              <div className="cc-call-head">
+                <span className="cc-ic"><Phone size={22} /></span>
+                <span className="cc-body"><b className="cc-head-title">Call</b></span>
+              </div>
+              <div className="cc-phones">
+                {CONTACT.phones.map((ph) => (
+                  <a key={ph.tel} href={`tel:${ph.tel}`} className="cc-pill">
+                    <i>{ph.label}</i>{ph.display}
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
         </Reveal>
 
@@ -99,6 +106,38 @@ export default function BookDemo() {
             <Send size={18} /> Book Demo on WhatsApp
           </motion.button>
         </motion.form>
+      </div>
+      <div className="container">
+        <motion.div
+          className="office-row"
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="office-info">
+            <span className="cc-ic"><MapPin size={22} /></span>
+            <h3>{CONTACT.addressLabel}</h3>
+            <p>{CONTACT.address}</p>
+            <a
+              className="cc-maplink"
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT.mapQuery)}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Navigation size={15} /> Open in Google Maps
+            </a>
+          </div>
+          <div className="office-map">
+            <iframe
+              title="LarasPro office location on Google Maps"
+              src={`https://maps.google.com/maps?q=${encodeURIComponent(CONTACT.mapQuery)}&z=16&output=embed`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
+        </motion.div>
       </div>
     </section>
   );

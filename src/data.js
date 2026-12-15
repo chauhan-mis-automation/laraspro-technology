@@ -10,7 +10,8 @@ export const CONTACT = {
     { label: 'Landline (Noida Office)', display: '0120-4944840', tel: '+911204944840' },
   ],
   email: 'info@laraspro.com',
-  addressLabel: 'Corporate Office',
+  addressLabel: 'Office',
+  mapQuery: 'G-9, G Block, Sector 63, Noida, Uttar Pradesh 201301',   // Google Map isi se banta hai
   address: 'Second Floor, G9, G-Block, Sector 63, Noida, Uttar Pradesh 201301',
 };
 
@@ -18,6 +19,14 @@ export const CONTACT = {
 const u = (id, w = 1200) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
 export const IMG = {
   hero: u('1582719471384-894fbb16e074', 1800),
+  // Hero ki moving photos (Vetveda jaisa banner). Photo badalni ho to yahan ID badlein.
+  heroSlides: [
+    u('1582719471384-894fbb16e074', 1800), // lab professional
+    u('1760074032551-fef8992ca72d', 1800), // scientists examining blood sample
+    u('1758206523917-ebcf4a571e60', 1800), // liquid being transferred into a vial
+    u('1771169084487-4c9d3c6a1ef2', 1800), // test tubes with colourful liquids
+    u('1758206523685-6e69f80a11ba', 1800), // preparing a medical sample
+  ],
   aboutMain: '/images/team-meeting.jpg',   // client image
   code: '/images/code-laptop.jpg',          // client image
   devDark: '/images/dev-dark.jpg',          // client image
@@ -28,9 +37,9 @@ export const IMG = {
   approach: u('1759884247387-a5d791ffb2bc', 1000),
   cta: u('1758685848543-5c8ba81bc822', 1800),
   b2c: u('1579154341184-22069e4614d2', 1000),
-  b2b: u('1630673470267-417e4d361129', 1000),
-  hospital: u('1582719366768-de4481b828ce', 1000),
-  collection: u('1582560475093-ba66accbc424', 1000),
+  b2b: u('1655210913810-33acfa96d1e6', 1000),        // automated lab analyzer (high-volume chains)
+  hospital: u('1579154204601-01588f351e67', 1000),   // hospital lab
+  collection: u('1615461066159-fea0960485d5', 1000), // blood sample collection
 };
 
 export const NAV_LINKS = [
@@ -63,8 +72,16 @@ export const ABOUT = {
     'We believe that every diagnostic laboratory, irrespective of its size, location, or business volume, deserves access to advanced technology.',
     "Our approach is different. We don't believe in forcing laboratories to adjust their operations according to rigid software systems. Instead, we understand your existing workflows, study your business requirements, identify operational pain points, and develop customized solutions that fit your laboratory's unique needs.",
   ],
-  flowIntro: 'From patient registration and sample collection to medical device integration, automated report generation, online payments, and business management, Laraspro brings everything together on one intelligent platform.',
-  flow: ['Patient Registration', 'Sample Collection', 'Device Integration', 'Automated Reports', 'Online Payments', 'Business Management'],
+  flowIntro: 'From patient registration and sample collection to medical device integration, automated report generation, online payments, and business management, LarasPro-LIMS brings everything together on one intelligent platform.',
+  flowBrand: 'LarasPro-LIMS',
+  flow: [
+    { label: 'Patient Registration', icon: 'UserPlus' },
+    { label: 'Sample Collection', icon: 'TestTube' },
+    { label: 'Device Integration', icon: 'Cable' },
+    { label: 'Automated Reports', icon: 'FileCheck' },
+    { label: 'Online Payments', icon: 'CreditCard' },
+    { label: 'Business Management', icon: 'BarChart3' },
+  ],
 };
 
 export const SOLUTIONS = [
@@ -74,7 +91,7 @@ export const SOLUTIONS = [
   { icon: 'SlidersHorizontal', title: 'On-Demand Customization', text: 'Every laboratory is different. We offer requirement-based customization to align the software with your reporting formats, workflows, operational processes, and business model.' },
   { icon: 'UserRound', title: 'Dedicated Account Manager', text: 'Get personalized assistance through a dedicated account manager who understands your requirements, coordinates your support needs, and helps you make the most of the platform.' },
   { icon: 'CreditCard', title: 'Integrated Payment Gateway for B2B', text: 'Simplify business transactions with digital payment facilities for corporate clients, referring doctors, collection partners, and business associates.' },
-  { icon: 'MessageCircle', title: 'Complimentary WhatsApp Integration', text: 'Keep patients and business partners connected through WhatsApp-based communication for report notifications, updates, and other supported interactions.' },
+  { icon: 'MessageCircle', title: 'WhatsApp Integration', text: 'Keep patients and business partners connected through WhatsApp-based communication for report notifications, updates, and other supported interactions.' },
 ];
 
 export const REPORTING = {
@@ -126,7 +143,7 @@ export const WHY = {
     ['Advanced LIMS technology', 'Better operational efficiency'],
     ['Medical device integrations', 'Reduced manual data entry'],
     ['Dedicated account manager', 'Personalized support'],
-    ['Complimentary WhatsApp integration', 'Better communication'],
+    ['WhatsApp integration', 'Better communication'],
     ['B2B payment integration', 'Simplified collections'],
     ['On-demand customization', 'Flexibility as you grow'],
     ['Smart reporting', 'Professional report delivery'],
@@ -175,8 +192,23 @@ export const HUB = {
   title: 'Everything Together on',
   highlight: 'One Intelligent Platform',
   text: 'Connect compatible laboratory analyzers and diagnostic equipment with your LIMS to minimize manual data entry, streamline workflows, and reduce transcription errors.',
-  inner: ['Lab Analyzers', 'Diagnostic Equipment', 'Smart Reports', 'Billing', 'Sample Management'],
-  outer: ['WhatsApp', 'B2B Payment Gateway', 'Collection Centres', 'Referring Doctors', 'Multi-Branch', 'Corporate Clients', 'Online Payments'],
+  core: 'LarasPro LIMS',
+  left: [
+    { label: 'Lab Analyzers', icon: 'Cpu' },
+    { label: 'Diagnostic Equipment', icon: 'Microscope' },
+    { label: 'Sample Management', icon: 'TestTube' },
+    { label: 'Collection Centres', icon: 'MapPinned' },
+    { label: 'Referring Doctors', icon: 'Stethoscope' },
+    { label: 'Multi-Branch', icon: 'Network' },
+  ],
+  right: [
+    { label: 'Smart Reports', icon: 'FileText' },
+    { label: 'WhatsApp', icon: 'MessageCircle' },
+    { label: 'Billing', icon: 'Receipt' },
+    { label: 'B2B Payment Gateway', icon: 'CreditCard' },
+    { label: 'Online Payments', icon: 'Wallet' },
+    { label: 'Corporate Clients', icon: 'Building2' },
+  ],
 };
 
 export const MARQUEE = ['Advanced LIMS', 'Smart Reporting', 'Medical Device Integrations', 'On-Demand Customization', 'Dedicated Account Manager', 'B2B Payment Gateway', 'WhatsApp Integration', 'Customized Healthcare Technology'];
@@ -189,7 +221,7 @@ export const PROMISE = [
   { icon: 'Shuffle', title: 'Flexible', text: 'Adapting to different laboratory workflows.' },
   { icon: 'Link2', title: 'Connected', text: 'Integrating medical devices and digital communication channels.' },
   { icon: 'Globe2', title: 'Accessible', text: 'Making advanced software available to laboratories across different city tiers.' },
-  { icon: 'HeartHandshake', title: 'Client-centric', text: 'Prioritizing real-world requirements over unnecessary complexity.' },
+  { icon: 'HeartHandshake', title: 'Client Centric', text: 'Prioritizing real-world requirements over unnecessary complexity.' },
 ];
 
 export const FINAL_CTA = {
