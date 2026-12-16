@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 // Lehron jaisa chalta hua dots ka background (hero ke liye)
-export default function WaveCanvas({ color = '199,208,255', className = '' }) {
+export default function WaveCanvas({ color = '181,236,233', className = '' }) {
   const ref = useRef(null);
 
   useEffect(() => {

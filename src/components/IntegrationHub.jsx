@@ -54,12 +54,12 @@ export default function IntegrationHub() {
                   <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
                 </filter>
                 <linearGradient id="lineL" x1="0" x2="1">
-                  <stop offset="0" stopColor="#6e8cfb" stopOpacity=".15" />
-                  <stop offset="1" stopColor="#8fa6ff" stopOpacity=".7" />
+                  <stop offset="0" stopColor="#14b1ad" stopOpacity=".15" />
+                  <stop offset="1" stopColor="#5fd4cf" stopOpacity=".7" />
                 </linearGradient>
                 <linearGradient id="lineR" x1="0" x2="1">
-                  <stop offset="0" stopColor="#8fa6ff" stopOpacity=".7" />
-                  <stop offset="1" stopColor="#6e8cfb" stopOpacity=".15" />
+                  <stop offset="0" stopColor="#5fd4cf" stopOpacity=".7" />
+                  <stop offset="1" stopColor="#14b1ad" stopOpacity=".15" />
                 </linearGradient>
               </defs>
 
@@ -100,7 +100,7 @@ export default function IntegrationHub() {
             >
               <span className="core-ring" />
               <span className="core-ring r2" />
-              <img src="/images/logo-icon-white.png" alt="" width="44" />
+              <img src="/images/logo-l-icon-white.png" alt="" width="44" />
               <strong>{HUB.core}</strong>
             </motion.div>
             </div>

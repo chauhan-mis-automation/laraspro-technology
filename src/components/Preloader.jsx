@@ -9,7 +9,7 @@ export default function Preloader() {
       transition={{ duration: 0.8, ease: [0.77, 0, 0.18, 1] }}
     >
       <motion.img
-        src="/images/logo-icon-white.png"
+        src="/images/logo-l-icon-white.png"
         alt=""
         width="72"
         initial={{ scale: 0.5, opacity: 0, y: 10 }}
