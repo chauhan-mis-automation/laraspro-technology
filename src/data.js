@@ -30,6 +30,8 @@ export const IMG = {
   aboutMain: '/images/team-meeting.jpg',   // client image
   code: '/images/code-laptop.jpg',          // client image
   devDark: '/images/dev-dark.jpg',          // client image
+  understand: u('1758518730151-cf64fddb4f0a', 1000), // "Understand." card — modern office meeting
+  customize: u('1531973576160-7125cd663d86', 1000),  // "Customize." card — team working in open office
   team: u('1556761175-4b46a572b786', 1000),
   aboutLab: u('1630959305790-4c956ce6c0b6', 700),
   vision: u('1630959305790-4c956ce6c0b6', 1000),   // Our Vision card ki photo
@@ -182,8 +184,8 @@ export const APPROACH = {
 };
 
 export const TRIO = [
-  { word: 'Understand.', img: 'aboutMain', text: "We begin by understanding your laboratory's business model, workflow, reporting requirements, and operational challenges." },
-  { word: 'Customize.', img: 'code', text: 'Our team plans the right software configuration and customization based on your requirements.' },
+  { word: 'Understand.', img: 'understand', text: "We begin by understanding your laboratory's business model, workflow, reporting requirements, and operational challenges." },
+  { word: 'Customize.', img: 'customize', text: 'Our team plans the right software configuration and customization based on your requirements.' },
   { word: 'Deliver.', img: 'devDark', text: 'We help implement the solution, configure workflows, and integrate compatible medical devices and third-party services.' },
 ];
 
