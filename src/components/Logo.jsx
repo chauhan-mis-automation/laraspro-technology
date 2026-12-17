@@ -1,4 +1,4 @@
-// Client ka LarasPro logo + neeche tagline. Dark background par white version apne aap lagta hai.
+// Client ka LarasPro logo. Tagline "LarasPro" shabd ke theek neeche (jahan pehle "A Unit of…" tha).
 export const LOGO_TAGLINE = ['Reliable', 'Innovative', 'Growth Focused'];
 
 export default function Logo({ light }) {
@@ -12,14 +12,12 @@ export default function Logo({ light }) {
         height="108"
       />
       <span className="logo-tagline">
-        <i className="lt-line" />
         {LOGO_TAGLINE.map((t, k) => (
           <span key={t} className="lt-item">
             {k > 0 && <b className="lt-sep">|</b>}
             {t}
           </span>
         ))}
-        <i className="lt-line" />
       </span>
     </a>
   );

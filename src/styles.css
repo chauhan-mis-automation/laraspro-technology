@@ -870,3 +870,22 @@ a.cc:hover { transform: translateY(-4px); }
 .footer .logo span.logo-tagline { display: flex; padding: 0; font-size: 11.5px; gap: 7px; }
 .footer .logo span.lt-item { display: inline-flex; padding: 0; font-size: inherit; gap: 7px; }
 @media (max-width: 720px) { .footer .logo span.logo-tagline { font-size: 9.8px; } }
+
+/* ===== Logo v3: tagline "LarasPro" ke neeche (image ke andar khaali jagah par) ===== */
+.logo { --lh: 52px; position: relative; display: block; width: calc(var(--lh) * 531 / 108); height: var(--lh); flex-direction: row; gap: 0; }
+.logo-img, .nav.scrolled .logo-img, .footer .logo-img { width: 100%; height: 100%; }
+.nav.scrolled .logo { --lh: 46px; }
+.footer .logo { --lh: 62px; }
+.logo-tagline, .footer .logo span.logo-tagline, .nav .logo-tagline {
+  position: absolute; left: 29.4%; width: 70.4%; top: 70%; bottom: auto;
+  display: flex; justify-content: space-between; align-items: center; gap: 0;
+  font-family: var(--head); font-weight: 700; font-size: calc(var(--lh) * 0.168); letter-spacing: 0; line-height: 1.2; white-space: nowrap; padding: 0;
+}
+.lt-item, .footer .logo span.lt-item, .nav .lt-item { display: inline-flex; align-items: center; gap: calc(var(--lh) * 0.09); padding: 0; font-size: inherit; }
+.lt-sep { margin-right: calc(var(--lh) * 0.04); }
+.lt-line { display: none; }
+@media (max-width: 720px) {
+  .logo, .nav.scrolled .logo { --lh: 44px; }
+  .footer .logo { --lh: 54px; }
+  .logo-img, .nav.scrolled .logo-img, .footer .logo-img { height: 100%; }
+}

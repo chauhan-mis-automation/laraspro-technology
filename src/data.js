@@ -11,8 +11,8 @@ export const CONTACT = {
   ],
   email: 'info@laraspro.com',
   addressLabel: 'Office',
-  mapQuery: 'Hindi Khabar News Office Complex, G-9, Sector 63, Noida, Uttar Pradesh 201309',   // Google Map isi se banta hai
-  address: '#204, 2nd Floor, Hindi Khabar News Office Complex, G-9, Sector 63, Noida, Uttar Pradesh 201309',
+  mapQuery: 'Hindi Khabar, G-9, G Block, Sector 63, Noida, Uttar Pradesh 201309',   // Google Map isi se banta hai
+  address: '204, 2nd Floor, G-9 (Hindi Khabar Building), Sector 63, Noida, Uttar Pradesh - 201301',
 };
 
 // Unsplash images (client ke diye link se). Badalni ho to sirf photo ID badlein.
