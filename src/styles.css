@@ -832,3 +832,41 @@ a.cc:hover { transform: translateY(-4px); }
 .venture2-brand { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
 .venture2-brand img { height: 42px; width: auto; }
 .footer .venture2-brand strong { color: #fff; font-family: var(--head); font-weight: 700; font-size: 1.05rem; letter-spacing: .01em; }
+
+/* ===== Logo: image + tagline ===== */
+.logo { flex-direction: column; align-items: stretch; gap: 3px; width: max-content; }
+.logo-img { height: 40px; }
+.nav.scrolled .logo-img { height: 36px; }
+.logo-tagline { display: flex; align-items: center; justify-content: center; gap: 5px; font-family: var(--head); font-weight: 700; font-size: 8.6px; letter-spacing: .02em; color: #072a66; white-space: nowrap; line-height: 1; }
+.lt-item { display: inline-flex; align-items: center; gap: 5px; }
+.lt-sep { color: #14b1ad; font-weight: 700; }
+.lt-line { flex: 1; min-width: 10px; height: 1.5px; background: #072a66; opacity: .75; }
+.logo.light .logo-tagline { color: #fff; }
+.logo.light .lt-line { background: rgba(255,255,255,.8); }
+.footer .logo-img { height: 54px; }
+.footer .logo-tagline { font-size: 11.5px; gap: 7px; margin-top: 3px; }
+.footer .lt-item { gap: 7px; }
+.footer .logo .lt-item, .footer .logo .logo-tagline { padding: 0; }
+@media (max-width: 720px) {
+  .logo-img, .nav.scrolled .logo-img { height: 34px; }
+  .nav .logo-tagline { font-size: 7.2px; gap: 3px; }
+  .nav .lt-item { gap: 3px; }
+  .footer .logo-img { height: 46px; }
+  .footer .logo-tagline { font-size: 9.8px; }
+}
+
+/* ===== Neeche ke floating buttons: alag-alag, takraayein nahi ===== */
+.floaters { gap: 18px; right: 22px; bottom: 22px; align-items: center; }
+.fab { width: 56px; height: 56px; }
+.top-fab { width: 48px; height: 48px; border-radius: 14px; box-shadow: 0 10px 24px -10px rgba(7,26,61,.6); }
+.wa-ping { animation: pingSoft 2.2s ease-out infinite; }
+@keyframes pingSoft { from { transform: scale(1); opacity: .9; } to { transform: scale(1.3); opacity: 0; } }
+@media (max-width: 720px) {
+  .floaters { right: 14px; bottom: 16px; gap: 16px; }
+  .fab { width: 50px; height: 50px; }
+  .top-fab { width: 42px; height: 42px; border-radius: 12px; }
+  .wa-fab svg { width: 26px; height: 26px; }
+}
+.footer .logo span.logo-tagline { display: flex; padding: 0; font-size: 11.5px; gap: 7px; }
+.footer .logo span.lt-item { display: inline-flex; padding: 0; font-size: inherit; gap: 7px; }
+@media (max-width: 720px) { .footer .logo span.logo-tagline { font-size: 9.8px; } }

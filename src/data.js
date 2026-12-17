@@ -7,12 +7,12 @@ export const CONTACT = {
   phones: [
     { label: 'Mobile', display: '+91-9105150100', tel: '+919105150100' },
     { label: 'Mobile', display: '+91-9105601005', tel: '+919105601005' },
-    { label: 'Landline (Noida Office)', display: '0120-4944840', tel: '+911204944840' },
+    { label: 'Landline', display: '0120-4944840', tel: '+911204944840' },
   ],
   email: 'info@laraspro.com',
   addressLabel: 'Office',
-  mapQuery: 'G-9, G Block, Sector 63, Noida, Uttar Pradesh 201301',   // Google Map isi se banta hai
-  address: 'Second Floor, G9, G-Block, Sector 63, Noida, Uttar Pradesh 201301',
+  mapQuery: 'Hindi Khabar News Office Complex, G-9, Sector 63, Noida, Uttar Pradesh 201309',   // Google Map isi se banta hai
+  address: '#204, 2nd Floor, Hindi Khabar News Office Complex, G-9, Sector 63, Noida, Uttar Pradesh 201309',
 };
 
 // Unsplash images (client ke diye link se). Badalni ho to sirf photo ID badlein.
