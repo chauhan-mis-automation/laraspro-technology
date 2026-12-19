@@ -29,6 +29,26 @@ export default function FloatingButtons() {
         </svg>
         <span className="wa-ping" />
       </motion.a>
+      {/* Company Profile PDF — public/LarasPro-Company-Profile.pdf */}
+      <motion.a
+        href="/LarasPro-Company-Profile.pdf"
+        target="_blank"
+        rel="noreferrer"
+        className="fab pdf-fab"
+        aria-label="LarasPro Company Profile (PDF)"
+        initial={{ scale: 0 }}
+        animate={{ scale: 1 }}
+        transition={{ delay: 1.2, type: 'spring' }}
+        whileHover={{ scale: 1.08 }}
+      >
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
+          <path d="M6 2.5h8.2L19.5 7.8V20a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V4A1.5 1.5 0 0 1 6 2.5z" fill="#fff" />
+          <path d="M14 2.7V7a1 1 0 0 0 1 1h4.3" stroke="#f3b3ad" strokeWidth="1.2" />
+          <rect x="3" y="11.2" width="13.6" height="6.6" rx="1.4" fill="#7a1410" />
+          <text x="9.8" y="16.3" textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight="700" fontSize="5.2" fill="#fff">PDF</text>
+        </svg>
+        <span className="fab-tip">Company Profile</span>
+      </motion.a>
       <AnimatePresence>
         {show && (
           <motion.button
